@@ -27,3 +27,9 @@ desktop.ini
 output/
 temp/
 tmp/
+
+# ---- 测试临时目录 ----
+tests/_tmp/
+
+# ---- 解密输出（可由密文重新生成）----
+*.dec.txt

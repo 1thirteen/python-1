@@ -6,7 +6,7 @@
 五种分组模式、PKCS#7 填充、PBKDF2 密钥派生、HMAC-SHA256 完整性校验全部自行实现），
 提供**图形界面**与**命令行**两种入口。
 
-> 配套课程报告：[AES加解密算法_程序设计报告.docx](AES加解密算法_程序设计报告.docx)
+> 交付说明：课程报告与代码分开提交。报告文件为 [AES加解密算法_程序设计报告.docx](AES加解密算法_程序设计报告.docx)（另有报告压缩包 `AES加解密算法_程序设计报告.zip`），代码以附件压缩包 `AES加解密算法_代码.zip` 提交，打包清单见「十一、提交与打包」。
 
 ![加密运行结果](docs/运行结果-1-加密.png)
 
@@ -85,12 +85,16 @@ python-1/
 │   └── test_aes.py    自动化测试（28 个用例）
 ├── tools/
 │   ├── capture_demo.py 自动演示 + 运行截图脚本
-│   └── build_report.py 生成 Word 课程报告
+│   ├── build_report.py 生成 Word 课程报告
+│   └── build_package.py 生成提交用压缩包（报告与代码分开）
 ├── samples/
 │   ├── plaintext.txt        示例明文（中文/英文/数字/符号）
 │   └── plaintext.txt.aes    示例密文
 ├── docs/              运行结果截图
 ├── AES加解密算法_程序设计报告.docx  课程报告（含原理、设计、运行结果与总结）
+├── AES加解密算法_程序设计报告.zip   报告提交压缩包
+├── AES加解密算法_代码.zip           代码提交压缩包（附件）
+├── Python编程--任务1.docx           任务要求文档
 └── README.md
 ```
 
@@ -187,3 +191,41 @@ AES 的四个基本变换（详见 `aes_core.py` 注释）：
 ![错误密钥拦截](docs/运行结果-3-密钥错误.png)
 
 完整说明与设计思路见课程报告 [AES加解密算法_程序设计报告.docx](AES加解密算法_程序设计报告.docx)。
+
+## 十一、提交与打包
+
+按要求，课程报告与代码分开提交：报告单独成包，代码以附件压缩包形式提交。
+
+| 交付物 | 提交文件 | 内容 |
+|---|---|---|
+| 课程报告（单独提交） | `AES加解密算法_程序设计报告.docx`<br>`AES加解密算法_程序设计报告.zip` | 报告正文：封面、AES 原理、设计思路与实现方案、运行结果截图、总结与改进方向 |
+| 源代码（附件压缩包） | `AES加解密算法_代码.zip` | 源代码、自动化测试、示例数据、运行截图、工具脚本、README |
+
+代码压缩包内容：
+
+```
+AES加解密算法_代码.zip
+├── aes_core.py            AES 分组算法
+├── aes_cipher.py          分组工作模式与 PKCS#7 填充
+├── aes_file.py            文件格式、PBKDF2 派生、HMAC 校验
+├── aes_gui.py             图形界面
+├── aes_cli.py             命令行界面
+├── tests/test_aes.py      自动化测试（28 个用例）
+├── samples/plaintext.txt
+├── samples/plaintext.txt.aes
+├── docs/运行结果-1-加密.png
+├── docs/运行结果-2-解密.png
+├── docs/运行结果-3-密钥错误.png
+├── tools/capture_demo.py
+├── tools/build_report.py
+├── tools/build_package.py
+├── README.md
+└── .gitignore
+```
+
+说明：
+
+- 报告压缩包只包含报告文档，不含源代码；代码压缩包不含报告文档，两者严格分开；
+- 两个压缩包由 `python tools/build_package.py` 生成，修改代码或报告后可重新打包；
+- 解压代码压缩包后，在根目录执行 `python aes_gui.py` 即可运行图形界面，执行
+  `python -m unittest discover -s tests` 可运行全部测试。

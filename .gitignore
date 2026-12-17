@@ -36,3 +36,6 @@ tests/_tmp/
 
 # ---- Office 临时文件 ----
 ~$*
+
+# ---- 提交用压缩包（由 tools/build_package.py 生成）----
+AES加解密算法_*.zip
